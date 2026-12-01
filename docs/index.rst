@@ -26,7 +26,7 @@ Features
 
 - Face detection — YOLOv8-Face, YOLO11-pose, BlazeFace
 - Facial landmarks — YOLO11 5-pt coarse keypoints, FaceMesh 478-pt dense mesh
-- Head pose — SixDRepNet (yaw, pitch, roll in degrees)
+- Head pose — SixDRepNet (yaw, pitch, roll in degrees) and SixDRepNet360 (full rotation range, rotation matrix)
 - Gaze direction — L2CS-Net (ResNet-50), roll correction
 - Iris landmarks — MediaPipe Iris 71 eye pts + 5 iris pts, EAR, iris diameters
 - Action units — OpenGraphAU 41-dim intensity vector
