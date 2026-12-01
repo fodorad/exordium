@@ -1,0 +1,67 @@
+exordium.video.face.headpose.rotation
+=====================================
+
+.. py:module:: exordium.video.face.headpose.rotation
+
+.. autoapi-nested-parse::
+
+   Shared 6D-rotation math for the 6DRepNet head-pose models.
+
+   Vendored from https://github.com/thohemp/6DRepNet (``utils.py``, MIT, Thorsten Hempel) and
+   shared by :mod:`~exordium.video.face.headpose.sixdrepnet` and
+   :mod:`~exordium.video.face.headpose.sixdrepnet360`.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   exordium.video.face.headpose.rotation.normalize_vector
+   exordium.video.face.headpose.rotation.cross_product
+   exordium.video.face.headpose.rotation.compute_rotation_matrix_from_ortho6d
+   exordium.video.face.headpose.rotation.compute_euler_angles_from_rotation_matrices
+
+
+Module Contents
+---------------
+
+.. py:function:: normalize_vector(v: torch.Tensor) -> torch.Tensor
+
+   L2-normalise each row of a ``(B, 3)`` tensor (norm clamped at 1e-8).
+
+   :param v: Tensor of shape ``(B, 3)``.
+
+   :returns: Unit-norm tensor of shape ``(B, 3)``.
+
+
+.. py:function:: cross_product(u: torch.Tensor, v: torch.Tensor) -> torch.Tensor
+
+   Row-wise cross product of two ``(B, 3)`` tensors.
+
+   :param u: Tensor of shape ``(B, 3)``.
+   :param v: Tensor of shape ``(B, 3)``.
+
+   :returns: Tensor of shape ``(B, 3)``.
+
+
+.. py:function:: compute_rotation_matrix_from_ortho6d(poses: torch.Tensor) -> torch.Tensor
+
+   Convert the 6D rotation representation to rotation matrices (Gram-Schmidt).
+
+   :param poses: Tensor of shape ``(B, 6)``.
+
+   :returns: Rotation matrices of shape ``(B, 3, 3)``; the basis vectors are the columns.
+
+
+.. py:function:: compute_euler_angles_from_rotation_matrices(R: torch.Tensor) -> torch.Tensor
+
+   Convert rotation matrices to Euler angles in radians.
+
+   :param R: Rotation matrices of shape ``(B, 3, 3)``.
+
+   :returns: Tensor of shape ``(B, 3)`` with columns ``[pitch, yaw, roll]`` in radians.  Euler
+             angles wrap and have a gimbal singularity; prefer the matrix for further maths.
+
+

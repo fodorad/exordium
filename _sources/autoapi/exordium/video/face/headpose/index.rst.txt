@@ -15,6 +15,7 @@ Submodules
 .. toctree::
    :maxdepth: 1
 
+   /autoapi/exordium/video/face/headpose/rotation/index
    /autoapi/exordium/video/face/headpose/sixdrepnet/index
 
 

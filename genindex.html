@@ -270,6 +270,7 @@
 </ul>
 </li>
 <li class="toctree-l5 has-children"><a class="reference internal" href="autoapi/exordium/video/face/headpose/index.html">exordium.video.face.headpose</a><input aria-label="Toggle navigation of exordium.video.face.headpose" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="autoapi/exordium/video/face/headpose/rotation/index.html">exordium.video.face.headpose.rotation</a></li>
 <li class="toctree-l6"><a class="reference internal" href="autoapi/exordium/video/face/headpose/sixdrepnet/index.html">exordium.video.face.headpose.sixdrepnet</a></li>
 </ul>
 </li>
@@ -607,19 +608,23 @@
 </li>
         <li><a href="autoapi/exordium/video/deep/clip/index.html#exordium.video.deep.clip.ClipWrapper">ClipWrapper (class in exordium.video.deep.clip)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/exordium/video/core/io/index.html#exordium.video.core.io.Video.close">close() (exordium.video.core.io.Video method)</a>
 </li>
         <li><a href="autoapi/exordium/video/core/detection/index.html#exordium.video.core.detection.FaceClusterTracker.cluster">cluster() (exordium.video.core.detection.FaceClusterTracker method)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/exordium/video/face/gaze/base/index.html#exordium.video.face.gaze.base.compute_angular_error">compute_angular_error() (in module exordium.video.face.gaze.base)</a>
 </li>
         <li><a href="autoapi/exordium/audio/spectrogram/index.html#exordium.audio.spectrogram.compute_deltas">compute_deltas() (in module exordium.audio.spectrogram)</a>
 </li>
+        <li><a href="autoapi/exordium/video/face/headpose/rotation/index.html#exordium.video.face.headpose.rotation.compute_euler_angles_from_rotation_matrices">compute_euler_angles_from_rotation_matrices() (in module exordium.video.face.headpose.rotation)</a>
+</li>
         <li><a href="autoapi/exordium/audio/spectrogram/index.html#exordium.audio.spectrogram.compute_melspec">compute_melspec() (in module exordium.audio.spectrogram)</a>
 </li>
         <li><a href="autoapi/exordium/audio/spectrogram/index.html#exordium.audio.spectrogram.compute_mfcc">compute_mfcc() (in module exordium.audio.spectrogram)</a>
+</li>
+        <li><a href="autoapi/exordium/video/face/headpose/rotation/index.html#exordium.video.face.headpose.rotation.compute_rotation_matrix_from_ortho6d">compute_rotation_matrix_from_ortho6d() (in module exordium.video.face.headpose.rotation)</a>
 </li>
         <li><a href="autoapi/exordium/video/face/gaze/base/index.html#exordium.video.face.gaze.base.convert_draw_vector">convert_draw_vector() (in module exordium.video.face.gaze.base)</a>
 </li>
@@ -636,6 +641,8 @@
         <li><a href="autoapi/exordium/video/core/bb/index.html#exordium.video.core.bb.crop_mid">crop_mid() (in module exordium.video.core.bb)</a>
 </li>
         <li><a href="autoapi/exordium/video/core/bb/index.html#exordium.video.core.bb.crop_xyxy">crop_xyxy() (in module exordium.video.core.bb)</a>
+</li>
+        <li><a href="autoapi/exordium/video/face/headpose/rotation/index.html#exordium.video.face.headpose.rotation.cross_product">cross_product() (in module exordium.video.face.headpose.rotation)</a>
 </li>
     </ul></td>
   </tr></table>
@@ -1192,6 +1199,13 @@
 
         <ul>
           <li><a href="autoapi/exordium/video/face/headpose/index.html#module-exordium.video.face.headpose">module</a>
+</li>
+        </ul></li>
+        <li>
+    exordium.video.face.headpose.rotation
+
+        <ul>
+          <li><a href="autoapi/exordium/video/face/headpose/rotation/index.html#module-exordium.video.face.headpose.rotation">module</a>
 </li>
         </ul></li>
         <li>
@@ -1924,6 +1938,8 @@
 </li>
           <li><a href="autoapi/exordium/video/face/headpose/index.html#module-exordium.video.face.headpose">exordium.video.face.headpose</a>
 </li>
+          <li><a href="autoapi/exordium/video/face/headpose/rotation/index.html#module-exordium.video.face.headpose.rotation">exordium.video.face.headpose.rotation</a>
+</li>
           <li><a href="autoapi/exordium/video/face/headpose/sixdrepnet/index.html#module-exordium.video.face.headpose.sixdrepnet">exordium.video.face.headpose.sixdrepnet</a>
 </li>
           <li><a href="autoapi/exordium/video/face/landmark/index.html#module-exordium.video.face.landmark">exordium.video.face.landmark</a>
@@ -1973,10 +1989,12 @@
 </li>
         <li><a href="autoapi/exordium/text/transcript_align/index.html#exordium.text.transcript_align.normalize_token">normalize_token() (in module exordium.text.transcript_align)</a>
 </li>
-        <li><a href="autoapi/exordium/text/alignment/index.html#exordium.text.alignment.normalize_words">normalize_words() (in module exordium.text.alignment)</a>
+        <li><a href="autoapi/exordium/video/face/headpose/rotation/index.html#exordium.video.face.headpose.rotation.normalize_vector">normalize_vector() (in module exordium.video.face.headpose.rotation)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="autoapi/exordium/text/alignment/index.html#exordium.text.alignment.normalize_words">normalize_words() (in module exordium.text.alignment)</a>
+</li>
         <li><a href="autoapi/exordium/text/evaluation/index.html#exordium.text.evaluation.TranscriptMetrics.normalized_cer">normalized_cer (exordium.text.evaluation.TranscriptMetrics attribute)</a>
 </li>
         <li><a href="autoapi/exordium/text/evaluation/index.html#exordium.text.evaluation.TranscriptMetrics.normalized_similarity">normalized_similarity (exordium.text.evaluation.TranscriptMetrics attribute)</a>
