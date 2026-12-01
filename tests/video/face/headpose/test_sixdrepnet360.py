@@ -9,6 +9,7 @@ import torch
 from PIL import Image
 
 from exordium.video.face.headpose import HeadPose360, SixDRepNet360Wrapper
+from exordium.video.face.headpose.rotation import compute_euler_angles_from_rotation_matrices
 from exordium.video.face.headpose.sixdrepnet360 import _extract_state_dict, _SixDRepNet360Model
 from tests.fixtures import IMAGE_FACE, PRETRAINED, ModelTestCase
 
@@ -65,6 +66,13 @@ class TestSixDRepNet360Wrapper(ModelTestCase):
         out = self.model(torch.randint(0, 255, (2, 3, 128, 128), dtype=torch.uint8))
         torch.testing.assert_close(out.forward, out.rotation[:, :, 2])
         torch.testing.assert_close(out.forward.norm(dim=1), torch.ones(2), atol=1e-4, rtol=0)
+
+    def test_euler_is_yaw_pitch_roll_degrees_of_rotation(self):
+        out = self.model(torch.randint(0, 255, (2, 3, 128, 128), dtype=torch.uint8))
+        pitch, yaw, roll = compute_euler_angles_from_rotation_matrices(out.rotation).T * (
+            180.0 / torch.pi
+        )
+        torch.testing.assert_close(out.euler, torch.stack([yaw, pitch, roll], dim=1))
 
     def test_euler_in_degree_range(self):
         out = self.model(torch.randint(0, 255, (2, 3, 128, 128), dtype=torch.uint8))
