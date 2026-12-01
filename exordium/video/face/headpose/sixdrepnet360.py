@@ -140,7 +140,7 @@ class _SixDRepNet360Model(ResNet):
 
         """
         model = cls()
-        raw = torch.load(path, map_location=device)
+        raw = torch.load(path, map_location=device, weights_only=True)
         model.load_state_dict(_extract_state_dict(raw))
         return model.eval().to(device)
 
