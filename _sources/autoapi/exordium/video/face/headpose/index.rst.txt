@@ -17,5 +17,6 @@ Submodules
 
    /autoapi/exordium/video/face/headpose/rotation/index
    /autoapi/exordium/video/face/headpose/sixdrepnet/index
+   /autoapi/exordium/video/face/headpose/sixdrepnet360/index
 
 

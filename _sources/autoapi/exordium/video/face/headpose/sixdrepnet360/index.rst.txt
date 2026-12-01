@@ -1,0 +1,138 @@
+exordium.video.face.headpose.sixdrepnet360
+==========================================
+
+.. py:module:: exordium.video.face.headpose.sixdrepnet360
+
+.. autoapi-nested-parse::
+
+   Full-rotation head pose estimation via 6DRepNet360.
+
+   6DRepNet360 (Hempel, Abdelrahman, Al-Hamadi, "Toward Robust and Unconstrained
+   Full Range of Rotation Head Pose Estimation", IEEE TIP 2024,
+   DOI 10.1109/TIP.2024.3378180) is trained on the full rotation range (yaw ±180°,
+   including the back of the head), unlike
+   :class:`~exordium.video.face.headpose.sixdrepnet.SixDRepNetWrapper` (yaw about ±90°).
+   The backbone is a ResNet-50 with a 6D-rotation linear head, so this is a new model class,
+   not a weights swap.
+
+   The rotation matrix is the primary output: Euler angles wrap and have a gimbal singularity
+   over the full range, so use matrices (e.g. geodesic distance) for velocities.
+
+   Feed a **head** crop (back-of-head views included), not a tight face box.
+
+   Licences: code is MIT (https://github.com/thohemp/6DRepNet360).  The full-rotation weights
+   were trained on 300W-LP and CMU Panoptic; Panoptic data is research-use only.
+
+   Example::
+
+       wrapper = SixDRepNet360Wrapper(device_id=0)
+       pose = wrapper(head_crops)       # HeadPose360
+       pose.rotation                    # (B, 3, 3)
+       pose.euler                       # (B, 3) [yaw, pitch, roll] degrees
+       pose.forward                     # (B, 3) unit facing vector, camera coordinates
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   exordium.video.face.headpose.sixdrepnet360.logger
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   exordium.video.face.headpose.sixdrepnet360.HeadPose360
+   exordium.video.face.headpose.sixdrepnet360.SixDRepNet360Wrapper
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+   Module-level logger.
+
+.. py:class:: HeadPose360
+
+   Head pose predicted by :class:`SixDRepNet360Wrapper`.
+
+   .. attribute:: rotation
+
+      ``(B, 3, 3)`` rotation matrices (primary output; columns are the head axes
+      in camera coordinates).
+
+   .. attribute:: euler
+
+      ``(B, 3)`` ``[yaw, pitch, roll]`` in degrees, same order and sign convention as
+      :class:`~exordium.video.face.headpose.sixdrepnet.SixDRepNetWrapper`.
+
+   .. attribute:: forward
+
+      ``(B, 3)`` unit facing vector in camera coordinates (third column of
+      ``rotation``).
+
+
+.. py:class:: SixDRepNet360Wrapper(device_id: int | None = None, pretrained: bool = True)
+
+   Bases: :py:obj:`exordium.video.deep.base.VisualModelWrapper`
+
+
+   6DRepNet360 full-range head pose estimator.
+
+   Supported input types for :meth:`__call__`:
+
+   * ``torch.Tensor`` — ``(C, H, W)`` or ``(B, C, H, W)`` uint8 RGB
+   * ``np.ndarray`` — ``(H, W, 3)`` or ``(B, H, W, 3)`` uint8 RGB
+   * ``Sequence[np.ndarray]`` — list of ``(H, W, 3)`` uint8 arrays
+   * ``Sequence[str | Path]`` — list of image file paths
+
+   Design contract:
+
+   * :meth:`preprocess` — resize shorter side to 256, centre-crop 224, ImageNet
+     normalise; returns ``(B, 3, 224, 224)`` float32 on ``self.device``.
+   * :meth:`inference` — one batched forward pass; returns :class:`HeadPose360`.
+   * :meth:`__call__` — both under ``torch.inference_mode``.
+
+   :param device_id: GPU device index.  ``None`` or ``-1`` uses CPU.
+   :param pretrained: Load the full-rotation weights.  ``False`` builds the architecture with
+                      random weights (used by tests; no download).
+
+
+   .. py:method:: preprocess(frames: torch.Tensor | collections.abc.Sequence) -> torch.Tensor
+
+      Resize (256), centre-crop (224) and normalise head crops.
+
+      :param frames: Any input accepted by
+                     :meth:`~exordium.video.deep.base.VisualModelWrapper._to_uint8_tensor`;
+                     list crops may differ in size.
+
+      :returns: Float tensor of shape ``(B, 3, 224, 224)`` on ``self.device``.
+
+
+
+   .. py:method:: inference(tensor: torch.Tensor) -> HeadPose360
+
+      Run one batched forward pass.
+
+      :param tensor: ``(B, 3, 224, 224)`` normalised tensor on ``self.device``.
+
+      :returns: :class:`HeadPose360` with rotation ``(B, 3, 3)``, euler ``(B, 3)`` degrees
+                ``[yaw, pitch, roll]`` and forward ``(B, 3)``.
+
+
+
+   .. py:method:: __call__(frames: torch.Tensor | collections.abc.Sequence) -> HeadPose360
+
+      Preprocess and run inference.
+
+      :param frames: Any supported input (see class docstring).
+
+      :returns: :class:`HeadPose360` on ``self.device``.
+
+
+
