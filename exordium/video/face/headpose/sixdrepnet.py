@@ -39,6 +39,10 @@ import torchvision.transforms.functional as TF
 from exordium import WEIGHT_DIR
 from exordium.utils.ckpt import download_weight
 from exordium.video.deep.base import _IMAGENET_MEAN, _IMAGENET_STD, VisualModelWrapper
+from exordium.video.face.headpose.rotation import (
+    compute_euler_angles_from_rotation_matrices,
+    compute_rotation_matrix_from_ortho6d,
+)
 
 logger = logging.getLogger(__name__)
 """Module-level logger."""
@@ -142,7 +146,7 @@ class SixDRepNetWrapper(VisualModelWrapper):
 
         """
         rot_mat = self.model(tensor)  # (B, 3, 3)
-        euler = _compute_euler_angles_from_rotation_matrices(rot_mat) * (180.0 / torch.pi)
+        euler = compute_euler_angles_from_rotation_matrices(rot_mat) * (180.0 / torch.pi)
         # sixdrepnet convention: euler cols = [pitch, yaw, roll]; reorder to [yaw, pitch, roll]
         return torch.stack([euler[:, 1], euler[:, 0], euler[:, 2]], dim=1)
 
@@ -614,7 +618,7 @@ class _SixDRepNetModel(nn.Module):  # pragma: no cover
         x = self.layer4(x)
         x = self.gap(x)
         x = torch.flatten(x, 1)
-        return _compute_rotation_matrix_from_ortho6d(self.linear_reg(x))
+        return compute_rotation_matrix_from_ortho6d(self.linear_reg(x))
 
     @classmethod
     def from_pretrained(cls, device: torch.device) -> _SixDRepNetModel:
@@ -631,48 +635,3 @@ class _SixDRepNetModel(nn.Module):  # pragma: no cover
         model.eval()
         model.to(device)
         return model
-
-
-# ===========================================================================
-# Vendored: 6D-rotation math utilities
-# Source: sixdrepnet/utils.py
-# ===========================================================================
-
-
-def _normalize_vector(v: torch.Tensor) -> torch.Tensor:  # pragma: no cover
-    v_mag = torch.clamp(v.pow(2).sum(1, keepdim=True).sqrt(), min=1e-8)
-    return v / v_mag.expand_as(v)
-
-
-def _cross_product(u: torch.Tensor, v: torch.Tensor) -> torch.Tensor:  # pragma: no cover
-    i = u[:, 1] * v[:, 2] - u[:, 2] * v[:, 1]
-    j = u[:, 2] * v[:, 0] - u[:, 0] * v[:, 2]
-    k = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
-    return torch.stack([i, j, k], dim=1)
-
-
-def _compute_rotation_matrix_from_ortho6d(poses: torch.Tensor) -> torch.Tensor:  # pragma: no cover
-    x = _normalize_vector(poses[:, 0:3])
-    z = _normalize_vector(_cross_product(x, poses[:, 3:6]))
-    y = _cross_product(z, x)
-    return torch.cat([x.unsqueeze(2), y.unsqueeze(2), z.unsqueeze(2)], dim=2)
-
-
-def _compute_euler_angles_from_rotation_matrices(
-    R: torch.Tensor,
-) -> torch.Tensor:  # pragma: no cover
-    sy = torch.sqrt(R[:, 0, 0] ** 2 + R[:, 1, 0] ** 2)
-    singular = (sy < 1e-6).float()
-
-    x = torch.atan2(R[:, 2, 1], R[:, 2, 2])
-    y = torch.atan2(-R[:, 2, 0], sy)
-    z = torch.atan2(R[:, 1, 0], R[:, 0, 0])
-    xs = torch.atan2(-R[:, 1, 2], R[:, 1, 1])
-    ys = torch.atan2(-R[:, 2, 0], sy)
-    zs = torch.zeros_like(R[:, 1, 0])
-
-    out = torch.zeros(R.shape[0], 3, device=R.device, dtype=R.dtype)
-    out[:, 0] = x * (1 - singular) + xs * singular
-    out[:, 1] = y * (1 - singular) + ys * singular
-    out[:, 2] = z * (1 - singular) + zs * singular
-    return out
