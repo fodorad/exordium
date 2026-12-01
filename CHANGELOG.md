@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.15.0](https://github.com/fodorad/exordium/compare/v2.14.0...v2.15.0) (2026-12-01)
+
+
+### Features
+
+* **headpose:** add 6DRepNet360 full-rotation head pose wrapper ([#128](https://github.com/fodorad/exordium/issues/128)) ([501ca3c](https://github.com/fodorad/exordium/commit/501ca3ca03e6b68b7d517160c1aa0000336f3b2b))
+
+
+### Bug Fixes
+
+* **types:** adopt ty 0.0.103 rule names and pin ty exactly ([#122](https://github.com/fodorad/exordium/issues/122)) ([9074a14](https://github.com/fodorad/exordium/commit/9074a14f64ed27617ee94f781c7832b850430967))
+
+
+### Documentation
+
+* **headpose:** list 6DRepNet360 in README and test the euler convention ([#130](https://github.com/fodorad/exordium/issues/130)) ([a5499d0](https://github.com/fodorad/exordium/commit/a5499d08e267d7fcaf5ab38dfcdc8bc6e850c574))
+
 ## [2.14.0](https://github.com/fodorad/exordium/compare/v2.13.0...v2.14.0) (2026-10-27)
 
 
