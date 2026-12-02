@@ -10,8 +10,12 @@ from PIL import Image
 
 from exordium.video.face.headpose import HeadPose360, SixDRepNet360Wrapper
 from exordium.video.face.headpose.rotation import compute_euler_angles_from_rotation_matrices
-from exordium.video.face.headpose.sixdrepnet360 import _extract_state_dict, _SixDRepNet360Model
-from tests.fixtures import IMAGE_FACE, PRETRAINED, ModelTestCase
+from exordium.video.face.headpose.sixdrepnet360 import (
+    _MIRROR_FILENAME,
+    _extract_state_dict,
+    _SixDRepNet360Model,
+)
+from tests.fixtures import IMAGE_FACE, PRETRAINED, ModelTestCase, hf_file_exists
 
 
 class TestExtractStateDict(unittest.TestCase):
@@ -99,6 +103,14 @@ class TestSixDRepNet360Wrapper(ModelTestCase):
         from_list = self.model.preprocess([img])
         for other in (from_tensor, from_path, from_list):
             torch.testing.assert_close(from_np, other, atol=1e-5, rtol=0)
+
+
+class TestSixDRepNet360WeightAvailability(unittest.TestCase):
+    def test_weights_exist_in_mirror(self):
+        self.assertTrue(
+            hf_file_exists("fodorad/exordium-weights", _MIRROR_FILENAME),
+            f"{_MIRROR_FILENAME} missing from fodorad/exordium-weights",
+        )
 
 
 if __name__ == "__main__":
