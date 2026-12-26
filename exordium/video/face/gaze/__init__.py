@@ -14,6 +14,8 @@ from exordium.video.face.gaze.base import (
     vector_to_pitchyaw,
 )
 from exordium.video.face.gaze.l2csnet import L2CS_Builder, L2csNetWrapper
+from exordium.video.face.gaze.page import PageWrapper
+from exordium.video.face.gaze.target import boxes_from_table, boxes_from_tracks, gaze_table
 
 __all__ = [
     "GazeWrapper",
@@ -31,4 +33,8 @@ __all__ = [
     "vector_to_pitchyaw",
     "L2CS_Builder",
     "L2csNetWrapper",
+    "PageWrapper",
+    "boxes_from_table",
+    "boxes_from_tracks",
+    "gaze_table",
 ]

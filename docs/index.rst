@@ -28,6 +28,7 @@ Features
 - Facial landmarks — YOLO11 5-pt coarse keypoints, FaceMesh 478-pt dense mesh
 - Head pose — SixDRepNet (yaw, pitch, roll in degrees) and SixDRepNet360 (full rotation range, rotation matrix)
 - Gaze direction — L2CS-Net (ResNet-50), roll correction
+- Gaze target — Gaze-LLE (DINOv2) and PaGE (DINOv3, scene + head crop), 64×64 heatmap and in/out-of-frame score per person
 - Iris landmarks — MediaPipe Iris 71 eye pts + 5 iris pts, EAR, iris diameters
 - Action units — OpenGraphAU 41-dim intensity vector
 - Deep visual features — Swin Transformer (768-d), AdaFace IResNet-18/50/101 (512-d identity embeddings), FAb-Net (256-d), CLIP ViT-H/14 (1024-d), DINOv2 (384 / 768 / 1024 / 1536-d), EmotiEffNet (1280 / 1408-d), MARLIN (384 / 768 / 1024-d, 16-frame clips)
