@@ -1,0 +1,315 @@
+exordium.video.face.gaze.page
+=============================
+
+.. py:module:: exordium.video.face.gaze.page
+
+.. autoapi-nested-parse::
+
+   PaGE gaze-target estimation wrapper.
+
+   PaGE (Practical Gaze Estimator) solves the same task as Gaze-LLE: for every head
+   box it returns a 64x64 heatmap of where the person looks in the scene, and the
+   probability that the target lies inside the frame.  Unlike Gaze-LLE it also sees
+   the head itself at full detail: one DINOv3 encoder embeds the scene once per
+   frame, a second one embeds a crop of every head, and a decoder exchanges
+   information between the two.
+
+   The network below is a re-implementation of the upstream one for inference, so
+   the released checkpoints load unchanged and no remote code is executed.  Upstream:
+   https://github.com/OctopusWen/PaGE (MIT License, Copyright (c) 2026 PaGE Authors).
+
+   The checkpoints (``Octopus1/page-{vits,vitsplus,vitb}`` on Hugging Face) include the
+   DINOv3 backbones, whose weights are under the `DINOv3 License
+   <https://huggingface.co/Octopus1/page-vitb/blob/main/DINOv3_LICENSE.md>`_.  They are
+   downloaded at a pinned revision on first use.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   exordium.video.face.gaze.page.logger
+   exordium.video.face.gaze.page.SCENE_SIZE
+   exordium.video.face.gaze.page.HEAD_SIZE
+   exordium.video.face.gaze.page.PATCH_SIZE
+   exordium.video.face.gaze.page.SCENE_GRID
+   exordium.video.face.gaze.page.HEAD_GRID
+   exordium.video.face.gaze.page.Rope
+   exordium.video.face.gaze.page.PAGE_VARIANTS
+   exordium.video.face.gaze.page.DEFAULT_VARIANT
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   exordium.video.face.gaze.page.PageVariant
+   exordium.video.face.gaze.page.PageInputs
+   exordium.video.face.gaze.page.PageModel
+   exordium.video.face.gaze.page.PageWrapper
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   exordium.video.face.gaze.page.pixel_box
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+   Module-level logger.
+
+.. py:data:: SCENE_SIZE
+   :value: 512
+
+
+   Side of the square scene image, in pixels.
+
+.. py:data:: HEAD_SIZE
+   :value: 256
+
+
+   Side of the square head crop, in pixels.
+
+.. py:data:: PATCH_SIZE
+   :value: 16
+
+
+   DINOv3 patch size.
+
+.. py:data:: SCENE_GRID
+   :value: 32
+
+
+   Side of the scene token grid (32).
+
+.. py:data:: HEAD_GRID
+   :value: 16
+
+
+   Side of the head token grid (16).
+
+.. py:data:: Rope
+
+   Cosine and sine of the rotary angles, each ``(B, 1, tokens, head_dim / 2)``.
+
+.. py:class:: PageVariant
+
+   Static description of a released PaGE checkpoint.
+
+   .. attribute:: repo_id
+
+      Hugging Face repository of the checkpoint.
+
+   .. attribute:: revision
+
+      Pinned commit of ``repo_id``.
+
+   .. attribute:: hidden_size
+
+      Channel width of the DINOv3 backbones.
+
+   .. attribute:: num_heads
+
+      Attention heads of the DINOv3 backbones.
+
+   .. attribute:: gated_mlp
+
+      Whether the DINOv3 backbones use a gated MLP (the "plus" size).
+
+
+.. py:data:: PAGE_VARIANTS
+   :type:  dict[str, PageVariant]
+
+   Released checkpoints by variant name.
+
+.. py:data:: DEFAULT_VARIANT
+   :value: 'vitb'
+
+
+   the largest released backbone.
+
+   :type: Default variant
+
+.. py:class:: PageInputs
+
+   Model-ready inputs for a batch of frames.
+
+   .. attribute:: scenes
+
+      ``(B, 3, 512, 512)`` normalised scene images.
+
+   .. attribute:: heads
+
+      ``(N, 3, 256, 256)`` normalised head crops, frame by frame.
+
+   .. attribute:: boxes
+
+      ``(N, 4)`` head boxes in ``[0, 1]``, snapped to whole pixels.
+
+   .. attribute:: valid
+
+      ``(B, P)`` bool mask of the people with a usable head box; its
+      ``N`` true entries are the rows of ``heads``.
+
+
+   .. py:method:: to(device: torch.device) -> PageInputs
+
+      Copy of the inputs on ``device``.
+
+
+
+.. py:function:: pixel_box(box: exordium.video.face.gaze.base.NormalizedBox | None, width: int, height: int) -> tuple[int, int, int, int] | None
+
+   Snap a normalized head box to whole pixels inside the image.
+
+   :param box: Box ``(x1, y1, x2, y2)`` in ``[0, 1]``, or ``None``.
+   :param width: Image width in pixels.
+   :param height: Image height in pixels.
+
+   :returns: The integer pixel box, or ``None`` if there is no box or none of it
+             covers a pixel of the image.
+
+
+.. py:class:: PageModel(spec: PageVariant)
+
+   Bases: :py:obj:`torch.nn.Module`
+
+
+   PaGE network for inference.
+
+   Parameter names match the upstream checkpoints.
+
+   :param spec: Checkpoint variant to build.
+
+   Initialize internal Module state, shared by both nn.Module and ScriptModule.
+
+
+   .. py:method:: forward(scenes: torch.Tensor, heads: torch.Tensor, boxes: torch.Tensor, scene_index: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]
+
+      Predict one gaze target per head.
+
+      :param scenes: Normalised scene images ``(B, 3, 512, 512)``.
+      :param heads: Normalised head crops ``(N, 3, 256, 256)``.
+      :param boxes: Normalized ``xyxy`` head boxes ``(N, 4)``.
+      :param scene_index: ``(N,)`` index into ``scenes`` for each head.
+
+      :returns: Logits of the heatmaps ``(N, 64, 64)`` and of the in/out score ``(N,)``.
+
+
+
+   .. py:method:: load_checkpoint(state: dict[str, torch.Tensor]) -> None
+
+      Load an upstream state dict, requiring every weight to match.
+
+      transformers has renamed the DINOv3 layers between releases
+      (``model.layer`` and ``layer``), so that part of the key is ignored.
+
+      :param state: State dict of a released checkpoint.
+
+      :raises RuntimeError: If a weight is missing, unexpected or of another shape.
+
+
+
+.. py:class:: PageWrapper(variant: str = DEFAULT_VARIANT, device_id: int | None = None, pretrained: bool = True, autocast: bool = False)
+
+   Bases: :py:obj:`exordium.video.face.gaze.target.GazeTargetWrapper`
+
+
+   PaGE gaze-target estimator for multi-person frames.
+
+   Interchangeable with
+   :class:`~exordium.video.face.gaze.gazelle.GazelleWrapper`: same boxes, same
+   output, same :meth:`video_to_gaze`.  The head is cropped exactly at its box, so
+   boxes should cover the whole head; expand face-detector boxes with the
+   ``scale`` argument of :func:`~exordium.video.face.gaze.target.boxes_from_tracks`.
+
+   :param variant: Key of :data:`PAGE_VARIANTS`.
+   :param device_id: Device index; ``None`` or negative for CPU.
+   :param pretrained: Load the released weights.  ``False`` builds the architecture
+                      with random weights (shape tests, offline).
+   :param autocast: Run the forward pass in reduced precision (fp16 on CUDA, bf16
+                    elsewhere).  Off by default; recommended on CUDA.
+
+   :raises ValueError: If ``variant`` is unknown.
+
+   Example::
+
+       model = PageWrapper(device_id=0, autocast=True)
+       out = model(frames, boxes)        # boxes: per frame, normalized xyxy per person
+       out.gaze_point()                  # (B, P, 2)
+
+
+
+   .. py:attribute:: predicts_inout
+      :value: True
+
+
+      Whether the variant predicts an in/out-of-frame score.
+
+
+   .. py:attribute:: variant
+      :value: 'vitb'
+
+
+      Name of the loaded checkpoint variant.
+
+
+   .. py:attribute:: autocast
+      :value: False
+
+
+      Whether the forward pass runs in reduced precision.
+
+
+   .. py:method:: preprocess(frames, boxes: collections.abc.Sequence[collections.abc.Sequence[exordium.video.face.gaze.base.NormalizedBox | None]]) -> PageInputs
+
+      Resize the scenes, crop and resize the heads, and normalise both.
+
+      :param frames: Any input accepted by
+                     :func:`~exordium.video.core.io.to_uint8_tensor`: uint8 RGB
+                     tensor or array, or image path(s).
+      :param boxes: Per frame, one normalized ``xyxy`` head box per person.  A person
+                    whose box is ``None`` or covers no pixel is marked as not valid.
+
+      :returns: :class:`PageInputs` on ``self.device``.
+
+      :raises ValueError: If ``boxes`` does not have one entry per frame.
+
+
+
+   .. py:method:: inference(inputs: PageInputs) -> exordium.video.face.gaze.target.GazeTargetOutput
+
+      Run PaGE on preprocessed frames.
+
+      If the device rejects an op (notably on MPS), the model moves to the CPU
+      once, logs a warning, and the call is retried there.
+
+      :param inputs: Output of :meth:`preprocess`.
+
+      :returns: :class:`~exordium.video.face.gaze.target.GazeTargetOutput` on
+                ``self.device``; people without a usable box are zero and not ``valid``.
+
+      :raises FloatingPointError: If the model returns non-finite values.
+
+
+
+   .. py:method:: __call__(frames, boxes: collections.abc.Sequence[collections.abc.Sequence[exordium.video.face.gaze.base.NormalizedBox | None]]) -> exordium.video.face.gaze.target.GazeTargetOutput
+
+      Preprocess ``frames`` and predict gaze targets for the given head boxes.
+
+      :param frames: Any input accepted by :meth:`preprocess`.
+      :param boxes: Per frame, normalized ``xyxy`` head box per person.
+
+      :returns: :class:`~exordium.video.face.gaze.target.GazeTargetOutput`.
+
+
+

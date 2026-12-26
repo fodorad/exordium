@@ -13,5 +13,7 @@ Submodules
    /autoapi/exordium/video/face/gaze/base/index
    /autoapi/exordium/video/face/gaze/gazelle/index
    /autoapi/exordium/video/face/gaze/l2csnet/index
+   /autoapi/exordium/video/face/gaze/page/index
+   /autoapi/exordium/video/face/gaze/target/index
 
 

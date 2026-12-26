@@ -33,12 +33,9 @@ Attributes
    exordium.video.face.gaze.gazelle.INPUT_SIZE
    exordium.video.face.gaze.gazelle.PATCH_SIZE
    exordium.video.face.gaze.gazelle.FEATURE_GRID
-   exordium.video.face.gaze.gazelle.HEATMAP_SIZE
    exordium.video.face.gaze.gazelle.GAZELLE_VARIANTS
    exordium.video.face.gaze.gazelle.DEFAULT_VARIANT
-   exordium.video.face.gaze.gazelle.PersonBoxes
-   exordium.video.face.gaze.gazelle.BoxSource
-   exordium.video.face.gaze.gazelle.Reducer
+   exordium.video.face.gaze.gazelle.GazelleOutput
 
 
 Classes
@@ -47,7 +44,6 @@ Classes
 .. autoapisummary::
 
    exordium.video.face.gaze.gazelle.GazelleVariant
-   exordium.video.face.gaze.gazelle.GazelleOutput
    exordium.video.face.gaze.gazelle.GazelleDecoder
    exordium.video.face.gaze.gazelle.GazelleWrapper
 
@@ -57,9 +53,6 @@ Functions
 
 .. autoapisummary::
 
-   exordium.video.face.gaze.gazelle.boxes_from_table
-   exordium.video.face.gaze.gazelle.boxes_from_tracks
-   exordium.video.face.gaze.gazelle.gaze_table
    exordium.video.face.gaze.gazelle.head_maps_from_boxes
 
 
@@ -87,12 +80,6 @@ Module Contents
 
 
    Side of the backbone token grid (32).
-
-.. py:data:: HEATMAP_SIZE
-   :value: 64
-
-
-   Side of the predicted heatmap (64).
 
 .. py:class:: GazelleVariant
 
@@ -127,117 +114,9 @@ Module Contents
 
    :type: Default variant
 
-.. py:class:: GazelleOutput
+.. py:data:: GazelleOutput
 
-   Gaze-target predictions for a batch of frames.
-
-   People are padded to the largest count in the batch; ``valid`` marks the
-   real ones.  Padded entries are zero.
-
-   .. attribute:: heatmap
-
-      ``(B, P, 64, 64)`` gaze-target heatmaps in ``[0, 1]``.
-
-   .. attribute:: valid
-
-      ``(B, P)`` bool mask of real (non-padded) people.
-
-   .. attribute:: inout
-
-      ``(B, P)`` probability that the target is inside the frame,
-      or ``None`` for variants without an in/out head.
-
-
-   .. py:method:: gaze_point(mode: str = 'argmax') -> torch.Tensor
-
-      Reduce each heatmap to a normalized ``(x, y)`` gaze point.
-
-      :param mode: ``"argmax"`` or ``"soft"``; see
-                   :func:`~exordium.video.face.gaze.base.heatmap_to_point`.
-
-      :returns: Tensor of shape ``(B, P, 2)``.
-
-
-
-   .. py:method:: mass_in_box(box: exordium.video.face.gaze.base.NormalizedBox) -> torch.Tensor
-
-      Share of each heatmap that falls inside a normalized box.
-
-      :param box: Box ``(x1, y1, x2, y2)`` in ``[0, 1]`` image coordinates.
-
-      :returns: Tensor of shape ``(B, P)``.
-
-
-
-.. py:data:: PersonBoxes
-
-   Head boxes of one frame, keyed by person id.
-
-.. py:data:: BoxSource
-
-   a mapping, or a callable evaluated lazily per frame.
-
-   :type: Head boxes per frame id
-
-.. py:data:: Reducer
-
-   Maps ``(heatmaps (N, 64, 64), frame_ids (N,), person_ids (N,))`` to per-row values.
-
-.. py:function:: boxes_from_table(table: pandas.DataFrame | str | Path, width: int, height: int, scale: float = 1.0, box_format: str = 'xyxy', normalized: bool = False) -> dict[int, dict[int, exordium.video.face.gaze.base.NormalizedBox]]
-
-   Load your own face tracks for :meth:`GazelleWrapper.video_to_gaze`.
-
-   Any detector and tracker will do: write one row per face per frame to a CSV
-   (or build a :class:`pandas.DataFrame`) with the columns ``frame_id``,
-   ``person_id`` (your track id) and the box, either ``x1, y1, x2, y2``
-   (``box_format="xyxy"``) or ``x, y, w, h`` (``"xywh"``).  Boxes are in pixels
-   unless ``normalized`` is set, and frame ids are zero-based video frame indices.
-
-   :param table: DataFrame, or path to a CSV file, with the columns above.
-   :param width: Frame width in pixels (ignored when ``normalized``).
-   :param height: Frame height in pixels (ignored when ``normalized``).
-   :param scale: Box expansion factor.  Face boxes are tighter than the head boxes
-                 Gaze-LLE was trained on, so values around ``1.3``-``1.5`` help; use
-                 ``1.0`` for boxes that already cover the head.
-   :param box_format: ``"xyxy"`` or ``"xywh"``.
-   :param normalized: Boxes are already in ``[0, 1]`` image coordinates.
-
-   :returns: ``{frame_id: {person_id: normalized xyxy box}}``.
-
-   :raises ValueError: On an unknown ``box_format``, a missing column, or a person
-       listed twice in one frame.
-
-
-.. py:function:: boxes_from_tracks(tracks: collections.abc.Mapping[int, exordium.video.core.detection.Track], width: int, height: int, scale: float = 1.0) -> dict[int, dict[int, exordium.video.face.gaze.base.NormalizedBox]]
-
-   Turn face tracks into per-frame head boxes for :meth:`GazelleWrapper.video_to_gaze`.
-
-   :param tracks: Tracks keyed by track id; the id becomes the person id.
-   :param width: Frame width in pixels.
-   :param height: Frame height in pixels.
-   :param scale: Box expansion factor.  Face boxes are tighter than the head boxes
-                 Gaze-LLE was trained on, so values around ``1.3``-``1.5`` help.
-
-   :returns: ``{frame_id: {person_id: normalized xyxy box}}``.
-
-
-.. py:function:: gaze_table(result: collections.abc.Mapping[str, torch.Tensor], fps: float | None = None, labels: collections.abc.Mapping[str, collections.abc.Sequence[str]] | None = None) -> pandas.DataFrame
-
-   Flatten a :meth:`GazelleWrapper.video_to_gaze` result into a table.
-
-   One row per (frame, person), ready for ``to_excel`` / ``to_csv``.  Columns:
-   ``frame_id``, ``time_s`` (with ``fps``), ``person_id``, ``gaze_x``, ``gaze_y``
-   (normalized, ``0`` = left/top), ``inout``, then one column per reducer.
-   Reducers returning several values per row become ``<name>_<label>`` columns.
-   Full heatmaps are not tabular and are left out.
-
-   :param result: Output of :meth:`GazelleWrapper.video_to_gaze`.
-   :param fps: Frame rate of the source video; adds a ``time_s`` column.
-   :param labels: Column suffixes for multi-valued reducers, by reducer name
-                  (default: ``0, 1, ...``).
-
-   :returns: :class:`pandas.DataFrame` with one row per sample.
-
+   Output of :class:`GazelleWrapper`.
 
 .. py:class:: GazelleDecoder(backbone_dim: int, inout: bool)
 
@@ -280,6 +159,9 @@ Module Contents
 
 .. py:class:: GazelleWrapper(variant: str = DEFAULT_VARIANT, device_id: int | None = None, pretrained: bool = True, autocast: bool = False)
 
+   Bases: :py:obj:`exordium.video.face.gaze.target.GazeTargetWrapper`
+
+
    Gaze-LLE gaze-target estimator for multi-person frames.
 
    :param variant: Key of :data:`GAZELLE_VARIANTS`.
@@ -298,6 +180,30 @@ Module Contents
        out = model(frames, boxes)        # boxes: per frame, normalized xyxy per person
        out.gaze_point()                  # (B, P, 2)
 
+
+
+   .. py:attribute:: device
+
+      Torch device used for model inference.
+
+
+   .. py:attribute:: variant
+      :value: 'vitl14_inout_childplay'
+
+
+      Name of the loaded checkpoint variant.
+
+
+   .. py:attribute:: autocast
+      :value: False
+
+
+      Whether the forward pass runs in reduced precision.
+
+
+   .. py:attribute:: predicts_inout
+
+      Whether the variant predicts an in/out-of-frame score.
 
 
    .. py:method:: preprocess(frames) -> torch.Tensor
@@ -339,45 +245,6 @@ Module Contents
       :param boxes: Per frame, normalized ``xyxy`` head box per person.
 
       :returns: :class:`GazelleOutput`.
-
-
-
-   .. py:method:: video_to_gaze(video_path: str | pathlib.Path, boxes: BoxSource, fps: float | None = None, batch_size: int = 8, store_heatmaps: bool = False, reducers: collections.abc.Mapping[str, Reducer] | None = None, chunk_frames: int = 256, chunk_dir: str | pathlib.Path | None = None, verbose: bool = False, **_kwargs) -> dict[str, torch.Tensor]
-
-      Predict gaze targets for every boxed person in a video.
-
-      One row per (frame, person).  Frames without any box are skipped, never
-      guessed.  Pass ``output_path`` (and ``overwrite``) to cache the result as
-      safetensors; pass ``chunk_dir`` to also persist progress every
-      ``chunk_frames`` frames so an interrupted run resumes where it stopped.
-      Chunk files carry a digest of their inputs, so changed boxes, variant or
-      outputs recompute instead of reusing old chunks.
-
-      Full heatmaps are large, so by default only gaze points and in/out scores
-      are kept; use ``reducers`` for per-row values computed from the heatmaps
-      (e.g. :func:`~exordium.video.face.gaze.base.mass_in_box` on a partner's
-      box) or ``store_heatmaps`` to keep them all.
-
-      :param video_path: Input video.
-      :param boxes: Head boxes per frame id (``{frame_id: {person_id: box}}`` or a
-                    callable returning that for one frame); see
-                    :func:`boxes_from_tracks`.
-      :param fps: Subsample to about this rate in Hz.  ``None`` (default) or a
-                  non-positive value such as ``-1`` uses every frame, i.e. the video's
-                  own rate.
-                  ``frame_ids`` in the result always refer to the original video.
-      :param batch_size: Frames per forward pass.
-      :param store_heatmaps: Also return the ``(N, 64, 64)`` heatmaps.
-      :param reducers: Named callables computing extra per-row columns.
-      :param chunk_frames: Frames per resumable chunk.
-      :param chunk_dir: Directory for chunk files; ``None`` disables resuming.
-      :param verbose: Log progress per chunk.
-      :param \*\*_kwargs: Forwarded to ``load_or_create``.
-
-      :returns: ``frame_ids (N,)``, ``person_ids (N,)``,
-                ``gaze_points (N, 2)`` (argmax), ``inout (N,)`` when the variant has
-                one, ``heatmaps`` if requested, and one entry per reducer.
-      :rtype: Dict of CPU tensors
 
 
 

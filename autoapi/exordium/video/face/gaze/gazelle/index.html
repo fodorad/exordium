@@ -269,6 +269,8 @@
 <li class="toctree-l6"><a class="reference internal" href="../base/index.html">exordium.video.face.gaze.base</a></li>
 <li class="toctree-l6 current current-page"><a class="current reference internal" href="#">exordium.video.face.gaze.gazelle</a></li>
 <li class="toctree-l6"><a class="reference internal" href="../l2csnet/index.html">exordium.video.face.gaze.l2csnet</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../page/index.html">exordium.video.face.gaze.page</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../target/index.html">exordium.video.face.gaze.target</a></li>
 </ul>
 </li>
 <li class="toctree-l5 has-children"><a class="reference internal" href="../../headpose/index.html">exordium.video.face.headpose</a><input aria-label="Toggle navigation of exordium.video.face.headpose" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -362,23 +364,14 @@ mirrored on <code class="docutils literal notranslate"><span class="pre">fodorad
 <tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.FEATURE_GRID" title="exordium.video.face.gaze.gazelle.FEATURE_GRID"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FEATURE_GRID</span></code></a></p></td>
 <td><p>Side of the backbone token grid (32).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.HEATMAP_SIZE" title="exordium.video.face.gaze.gazelle.HEATMAP_SIZE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HEATMAP_SIZE</span></code></a></p></td>
-<td><p>Side of the predicted heatmap (64).</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GAZELLE_VARIANTS" title="exordium.video.face.gaze.gazelle.GAZELLE_VARIANTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GAZELLE_VARIANTS</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GAZELLE_VARIANTS" title="exordium.video.face.gaze.gazelle.GAZELLE_VARIANTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GAZELLE_VARIANTS</span></code></a></p></td>
 <td><p>GazeFollow then ChildPlay).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.DEFAULT_VARIANT" title="exordium.video.face.gaze.gazelle.DEFAULT_VARIANT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_VARIANT</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.DEFAULT_VARIANT" title="exordium.video.face.gaze.gazelle.DEFAULT_VARIANT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_VARIANT</span></code></a></p></td>
 <td><p>ViT-L fine-tuned on ChildPlay, with in/out prediction.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.PersonBoxes" title="exordium.video.face.gaze.gazelle.PersonBoxes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonBoxes</span></code></a></p></td>
-<td><p>Head boxes of one frame, keyed by person id.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.BoxSource" title="exordium.video.face.gaze.gazelle.BoxSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BoxSource</span></code></a></p></td>
-<td><p>a mapping, or a callable evaluated lazily per frame.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.Reducer" title="exordium.video.face.gaze.gazelle.Reducer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Reducer</span></code></a></p></td>
-<td><p>Maps <code class="docutils literal notranslate"><span class="pre">(heatmaps</span> <span class="pre">(N,</span> <span class="pre">64,</span> <span class="pre">64),</span> <span class="pre">frame_ids</span> <span class="pre">(N,),</span> <span class="pre">person_ids</span> <span class="pre">(N,))</span></code> to per-row values.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput" title="exordium.video.face.gaze.gazelle.GazelleOutput"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleOutput</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper" title="exordium.video.face.gaze.gazelle.GazelleWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">GazelleWrapper</span></code></a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -392,13 +385,10 @@ mirrored on <code class="docutils literal notranslate"><span class="pre">fodorad
 <tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleVariant" title="exordium.video.face.gaze.gazelle.GazelleVariant"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleVariant</span></code></a></p></td>
 <td><p>Static description of a released Gaze-LLE checkpoint.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput" title="exordium.video.face.gaze.gazelle.GazelleOutput"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleOutput</span></code></a></p></td>
-<td><p>Gaze-target predictions for a batch of frames.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleDecoder" title="exordium.video.face.gaze.gazelle.GazelleDecoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleDecoder</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleDecoder" title="exordium.video.face.gaze.gazelle.GazelleDecoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleDecoder</span></code></a></p></td>
 <td><p>Gaze-LLE decoder: head-conditioned transformer over scene tokens.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper" title="exordium.video.face.gaze.gazelle.GazelleWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleWrapper</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper" title="exordium.video.face.gaze.gazelle.GazelleWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GazelleWrapper</span></code></a></p></td>
 <td><p>Gaze-LLE gaze-target estimator for multi-person frames.</p></td>
 </tr>
 </tbody>
@@ -410,16 +400,7 @@ mirrored on <code class="docutils literal notranslate"><span class="pre">fodorad
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.boxes_from_table" title="exordium.video.face.gaze.gazelle.boxes_from_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">boxes_from_table</span></code></a>(table, width, height[, scale, ...]) → dict[int, dict[int, exordium.video.face.gaze.base.NormalizedBox]]</p></td>
-<td><p>Load your own face tracks for <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.boxes_from_tracks" title="exordium.video.face.gaze.gazelle.boxes_from_tracks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">boxes_from_tracks</span></code></a>(tracks, width, height[, scale]) → dict[int, dict[int, exordium.video.face.gaze.base.NormalizedBox]]</p></td>
-<td><p>Turn face tracks into per-frame head boxes for <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.gaze_table" title="exordium.video.face.gaze.gazelle.gaze_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gaze_table</span></code></a>(result[, fps, labels]) → pandas.DataFrame</p></td>
-<td><p>Flatten a <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a> result into a table.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.head_maps_from_boxes" title="exordium.video.face.gaze.gazelle.head_maps_from_boxes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">head_maps_from_boxes</span></code></a>(boxes[, device]) → torch.Tensor</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.head_maps_from_boxes" title="exordium.video.face.gaze.gazelle.head_maps_from_boxes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">head_maps_from_boxes</span></code></a>(boxes[, device]) → torch.Tensor</p></td>
 <td><p>Rasterise normalized head boxes onto the backbone token grid.</p></td>
 </tr>
 </tbody>
@@ -450,12 +431,6 @@ mirrored on <code class="docutils literal notranslate"><span class="pre">fodorad
 <dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.FEATURE_GRID">
 <span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">FEATURE_GRID</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.FEATURE_GRID" title="Link to this definition">¶</a></dt>
 <dd><p>Side of the backbone token grid (32).</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.HEATMAP_SIZE">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">HEATMAP_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">64</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.HEATMAP_SIZE" title="Link to this definition">¶</a></dt>
-<dd><p>Side of the predicted heatmap (64).</p>
 </dd></dl>
 
 <dl class="py class">
@@ -505,159 +480,10 @@ mirrored on <code class="docutils literal notranslate"><span class="pre">fodorad
 </dl>
 </dd></dl>
 
-<dl class="py class">
+<dl class="py data">
 <dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleOutput">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">GazelleOutput</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput" title="Link to this definition">¶</a></dt>
-<dd><p>Gaze-target predictions for a batch of frames.</p>
-<p>People are padded to the largest count in the batch; <code class="docutils literal notranslate"><span class="pre">valid</span></code> marks the
-real ones.  Padded entries are zero.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleOutput.heatmap">
-<span class="sig-name descname"><span class="pre">heatmap</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput.heatmap" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P,</span> <span class="pre">64,</span> <span class="pre">64)</span></code> gaze-target heatmaps in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleOutput.valid">
-<span class="sig-name descname"><span class="pre">valid</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput.valid" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P)</span></code> bool mask of real (non-padded) people.</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleOutput.inout">
-<span class="sig-name descname"><span class="pre">inout</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput.inout" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P)</span></code> probability that the target is inside the frame,
-or <code class="docutils literal notranslate"><span class="pre">None</span></code> for variants without an in/out head.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleOutput.gaze_point">
-<span class="sig-name descname"><span class="pre">gaze_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'argmax'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput.gaze_point" title="Link to this definition">¶</a></dt>
-<dd><p>Reduce each heatmap to a normalized <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> gaze point.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;argmax&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;soft&quot;</span></code>; see
-<a class="reference internal" href="../base/index.html#exordium.video.face.gaze.base.heatmap_to_point" title="exordium.video.face.gaze.base.heatmap_to_point"><code class="xref py py-func docutils literal notranslate"><span class="pre">heatmap_to_point()</span></code></a>.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tensor of shape <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P,</span> <span class="pre">2)</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleOutput.mass_in_box">
-<span class="sig-name descname"><span class="pre">mass_in_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../base/index.html#exordium.video.face.gaze.base.NormalizedBox" title="exordium.video.face.gaze.base.NormalizedBox"><span class="pre">exordium.video.face.gaze.base.NormalizedBox</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput.mass_in_box" title="Link to this definition">¶</a></dt>
-<dd><p>Share of each heatmap that falls inside a normalized box.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>box</strong> – Box <code class="docutils literal notranslate"><span class="pre">(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> image coordinates.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tensor of shape <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P)</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.PersonBoxes">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">PersonBoxes</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.PersonBoxes" title="Link to this definition">¶</a></dt>
-<dd><p>Head boxes of one frame, keyed by person id.</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.BoxSource">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">BoxSource</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.BoxSource" title="Link to this definition">¶</a></dt>
-<dd><p>a mapping, or a callable evaluated lazily per frame.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Head boxes per frame id</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.Reducer">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">Reducer</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.Reducer" title="Link to this definition">¶</a></dt>
-<dd><p>Maps <code class="docutils literal notranslate"><span class="pre">(heatmaps</span> <span class="pre">(N,</span> <span class="pre">64,</span> <span class="pre">64),</span> <span class="pre">frame_ids</span> <span class="pre">(N,),</span> <span class="pre">person_ids</span> <span class="pre">(N,))</span></code> to per-row values.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.boxes_from_table">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">boxes_from_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box_format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'xyxy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../base/index.html#exordium.video.face.gaze.base.NormalizedBox" title="exordium.video.face.gaze.base.NormalizedBox"><span class="pre">exordium.video.face.gaze.base.NormalizedBox</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.boxes_from_table" title="Link to this definition">¶</a></dt>
-<dd><p>Load your own face tracks for <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a>.</p>
-<p>Any detector and tracker will do: write one row per face per frame to a CSV
-(or build a <code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code>) with the columns <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>,
-<code class="docutils literal notranslate"><span class="pre">person_id</span></code> (your track id) and the box, either <code class="docutils literal notranslate"><span class="pre">x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2</span></code>
-(<code class="docutils literal notranslate"><span class="pre">box_format=&quot;xyxy&quot;</span></code>) or <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">w,</span> <span class="pre">h</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;xywh&quot;</span></code>).  Boxes are in pixels
-unless <code class="docutils literal notranslate"><span class="pre">normalized</span></code> is set, and frame ids are zero-based video frame indices.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>table</strong> – DataFrame, or path to a CSV file, with the columns above.</p></li>
-<li><p><strong>width</strong> – Frame width in pixels (ignored when <code class="docutils literal notranslate"><span class="pre">normalized</span></code>).</p></li>
-<li><p><strong>height</strong> – Frame height in pixels (ignored when <code class="docutils literal notranslate"><span class="pre">normalized</span></code>).</p></li>
-<li><p><strong>scale</strong> – Box expansion factor.  Face boxes are tighter than the head boxes
-Gaze-LLE was trained on, so values around <code class="docutils literal notranslate"><span class="pre">1.3</span></code>-<code class="docutils literal notranslate"><span class="pre">1.5</span></code> help; use
-<code class="docutils literal notranslate"><span class="pre">1.0</span></code> for boxes that already cover the head.</p></li>
-<li><p><strong>box_format</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;xyxy&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;xywh&quot;</span></code>.</p></li>
-<li><p><strong>normalized</strong> – Boxes are already in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> image coordinates.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">{frame_id:</span> <span class="pre">{person_id:</span> <span class="pre">normalized</span> <span class="pre">xyxy</span> <span class="pre">box}}</span></code>.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – On an unknown <code class="docutils literal notranslate"><span class="pre">box_format</span></code>, a missing column, or a person
-listed twice in one frame.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.boxes_from_tracks">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">boxes_from_tracks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tracks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../core/detection/index.html#exordium.video.core.detection.Track" title="exordium.video.core.detection.Track"><span class="pre">exordium.video.core.detection.Track</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../base/index.html#exordium.video.face.gaze.base.NormalizedBox" title="exordium.video.face.gaze.base.NormalizedBox"><span class="pre">exordium.video.face.gaze.base.NormalizedBox</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.boxes_from_tracks" title="Link to this definition">¶</a></dt>
-<dd><p>Turn face tracks into per-frame head boxes for <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>tracks</strong> – Tracks keyed by track id; the id becomes the person id.</p></li>
-<li><p><strong>width</strong> – Frame width in pixels.</p></li>
-<li><p><strong>height</strong> – Frame height in pixels.</p></li>
-<li><p><strong>scale</strong> – Box expansion factor.  Face boxes are tighter than the head boxes
-Gaze-LLE was trained on, so values around <code class="docutils literal notranslate"><span class="pre">1.3</span></code>-<code class="docutils literal notranslate"><span class="pre">1.5</span></code> help.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">{frame_id:</span> <span class="pre">{person_id:</span> <span class="pre">normalized</span> <span class="pre">xyxy</span> <span class="pre">box}}</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.gaze_table">
-<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">gaze_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.gaze_table" title="Link to this definition">¶</a></dt>
-<dd><p>Flatten a <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a> result into a table.</p>
-<p>One row per (frame, person), ready for <code class="docutils literal notranslate"><span class="pre">to_excel</span></code> / <code class="docutils literal notranslate"><span class="pre">to_csv</span></code>.  Columns:
-<code class="docutils literal notranslate"><span class="pre">frame_id</span></code>, <code class="docutils literal notranslate"><span class="pre">time_s</span></code> (with <code class="docutils literal notranslate"><span class="pre">fps</span></code>), <code class="docutils literal notranslate"><span class="pre">person_id</span></code>, <code class="docutils literal notranslate"><span class="pre">gaze_x</span></code>, <code class="docutils literal notranslate"><span class="pre">gaze_y</span></code>
-(normalized, <code class="docutils literal notranslate"><span class="pre">0</span></code> = left/top), <code class="docutils literal notranslate"><span class="pre">inout</span></code>, then one column per reducer.
-Reducers returning several values per row become <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_&lt;label&gt;</span></code> columns.
-Full heatmaps are not tabular and are left out.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> – Output of <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a>.</p></li>
-<li><p><strong>fps</strong> – Frame rate of the source video; adds a <code class="docutils literal notranslate"><span class="pre">time_s</span></code> column.</p></li>
-<li><p><strong>labels</strong> – Column suffixes for multi-valued reducers, by reducer name
-(default: <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...</span></code>).</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> with one row per sample.</p>
-</dd>
-</dl>
+<span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">GazelleOutput</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleOutput" title="Link to this definition">¶</a></dt>
+<dd><p>Output of <a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper" title="exordium.video.face.gaze.gazelle.GazelleWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">GazelleWrapper</span></code></a>.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -719,7 +545,8 @@ an in/out head).</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exordium.video.face.gaze.gazelle.</span></span><span class="sig-name descname"><span class="pre">GazelleWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">DEFAULT_VARIANT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrained</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autocast</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper" title="Link to this definition">¶</a></dt>
-<dd><p>Gaze-LLE gaze-target estimator for multi-person frames.</p>
+<dd><p>Bases: <a class="reference internal" href="../target/index.html#exordium.video.face.gaze.target.GazeTargetWrapper" title="exordium.video.face.gaze.target.GazeTargetWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exordium.video.face.gaze.target.GazeTargetWrapper</span></code></a></p>
+<p>Gaze-LLE gaze-target estimator for multi-person frames.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -742,6 +569,30 @@ on CPU.</p></li>
 <span class="n">out</span><span class="o">.</span><span class="n">gaze_point</span><span class="p">()</span>                  <span class="c1"># (B, P, 2)</span>
 </pre></div>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper.device">
+<span class="sig-name descname"><span class="pre">device</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.device" title="Link to this definition">¶</a></dt>
+<dd><p>Torch device used for model inference.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper.variant">
+<span class="sig-name descname"><span class="pre">variant</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'vitl14_inout_childplay'</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.variant" title="Link to this definition">¶</a></dt>
+<dd><p>Name of the loaded checkpoint variant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper.autocast">
+<span class="sig-name descname"><span class="pre">autocast</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.autocast" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the forward pass runs in reduced precision.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper.predicts_inout">
+<span class="sig-name descname"><span class="pre">predicts_inout</span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.predicts_inout" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the variant predicts an in/out-of-frame score.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper.preprocess">
 <span class="sig-name descname"><span class="pre">preprocess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.preprocess" title="Link to this definition">¶</a></dt>
@@ -795,51 +646,6 @@ once, logs a warning, and the call is retried there.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput" title="exordium.video.face.gaze.gazelle.GazelleOutput"><code class="xref py py-class docutils literal notranslate"><span class="pre">GazelleOutput</span></code></a>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze">
-<span class="sig-name descname"><span class="pre">video_to_gaze</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">video_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boxes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#exordium.video.face.gaze.gazelle.BoxSource" title="exordium.video.face.gaze.gazelle.BoxSource"><span class="pre">BoxSource</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store_heatmaps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reducers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#exordium.video.face.gaze.gazelle.Reducer" title="exordium.video.face.gaze.gazelle.Reducer"><span class="pre">Reducer</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk_frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze" title="Link to this definition">¶</a></dt>
-<dd><p>Predict gaze targets for every boxed person in a video.</p>
-<p>One row per (frame, person).  Frames without any box are skipped, never
-guessed.  Pass <code class="docutils literal notranslate"><span class="pre">output_path</span></code> (and <code class="docutils literal notranslate"><span class="pre">overwrite</span></code>) to cache the result as
-safetensors; pass <code class="docutils literal notranslate"><span class="pre">chunk_dir</span></code> to also persist progress every
-<code class="docutils literal notranslate"><span class="pre">chunk_frames</span></code> frames so an interrupted run resumes where it stopped.
-Chunk files carry a digest of their inputs, so changed boxes, variant or
-outputs recompute instead of reusing old chunks.</p>
-<p>Full heatmaps are large, so by default only gaze points and in/out scores
-are kept; use <code class="docutils literal notranslate"><span class="pre">reducers</span></code> for per-row values computed from the heatmaps
-(e.g. <a class="reference internal" href="../base/index.html#exordium.video.face.gaze.base.mass_in_box" title="exordium.video.face.gaze.base.mass_in_box"><code class="xref py py-func docutils literal notranslate"><span class="pre">mass_in_box()</span></code></a> on a partner’s
-box) or <code class="docutils literal notranslate"><span class="pre">store_heatmaps</span></code> to keep them all.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>video_path</strong> – Input video.</p></li>
-<li><p><strong>boxes</strong> – Head boxes per frame id (<code class="docutils literal notranslate"><span class="pre">{frame_id:</span> <span class="pre">{person_id:</span> <span class="pre">box}}</span></code> or a
-callable returning that for one frame); see
-<a class="reference internal" href="#exordium.video.face.gaze.gazelle.boxes_from_tracks" title="exordium.video.face.gaze.gazelle.boxes_from_tracks"><code class="xref py py-func docutils literal notranslate"><span class="pre">boxes_from_tracks()</span></code></a>.</p></li>
-<li><p><strong>fps</strong> – Subsample to about this rate in Hz.  <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) or a
-non-positive value such as <code class="docutils literal notranslate"><span class="pre">-1</span></code> uses every frame, i.e. the video’s
-own rate.
-<code class="docutils literal notranslate"><span class="pre">frame_ids</span></code> in the result always refer to the original video.</p></li>
-<li><p><strong>batch_size</strong> – Frames per forward pass.</p></li>
-<li><p><strong>store_heatmaps</strong> – Also return the <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">64,</span> <span class="pre">64)</span></code> heatmaps.</p></li>
-<li><p><strong>reducers</strong> – Named callables computing extra per-row columns.</p></li>
-<li><p><strong>chunk_frames</strong> – Frames per resumable chunk.</p></li>
-<li><p><strong>chunk_dir</strong> – Directory for chunk files; <code class="docutils literal notranslate"><span class="pre">None</span></code> disables resuming.</p></li>
-<li><p><strong>verbose</strong> – Log progress per chunk.</p></li>
-<li><p><strong>**_kwargs</strong> – Forwarded to <code class="docutils literal notranslate"><span class="pre">load_or_create</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">frame_ids</span> <span class="pre">(N,)</span></code>, <code class="docutils literal notranslate"><span class="pre">person_ids</span> <span class="pre">(N,)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">gaze_points</span> <span class="pre">(N,</span> <span class="pre">2)</span></code> (argmax), <code class="docutils literal notranslate"><span class="pre">inout</span> <span class="pre">(N,)</span></code> when the variant has
-one, <code class="docutils literal notranslate"><span class="pre">heatmaps</span></code> if requested, and one entry per reducer.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict of CPU tensors</p>
 </dd>
 </dl>
 </dd></dl>
@@ -913,7 +719,6 @@ one, <code class="docutils literal notranslate"><span class="pre">heatmaps</span
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.INPUT_SIZE"><code class="docutils literal notranslate"><span class="pre">INPUT_SIZE</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.PATCH_SIZE"><code class="docutils literal notranslate"><span class="pre">PATCH_SIZE</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.FEATURE_GRID"><code class="docutils literal notranslate"><span class="pre">FEATURE_GRID</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.HEATMAP_SIZE"><code class="docutils literal notranslate"><span class="pre">HEATMAP_SIZE</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleVariant"><code class="docutils literal notranslate"><span class="pre">GazelleVariant</span></code></a><ul>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleVariant.backbone"><code class="docutils literal notranslate"><span class="pre">GazelleVariant.backbone</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleVariant.inout"><code class="docutils literal notranslate"><span class="pre">GazelleVariant.inout</span></code></a></li>
@@ -922,30 +727,20 @@ one, <code class="docutils literal notranslate"><span class="pre">heatmaps</span
 </li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GAZELLE_VARIANTS"><code class="docutils literal notranslate"><span class="pre">GAZELLE_VARIANTS</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.DEFAULT_VARIANT"><code class="docutils literal notranslate"><span class="pre">DEFAULT_VARIANT</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput"><code class="docutils literal notranslate"><span class="pre">GazelleOutput</span></code></a><ul>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput.heatmap"><code class="docutils literal notranslate"><span class="pre">GazelleOutput.heatmap</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput.valid"><code class="docutils literal notranslate"><span class="pre">GazelleOutput.valid</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput.inout"><code class="docutils literal notranslate"><span class="pre">GazelleOutput.inout</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput.gaze_point"><code class="docutils literal notranslate"><span class="pre">GazelleOutput.gaze_point()</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput.mass_in_box"><code class="docutils literal notranslate"><span class="pre">GazelleOutput.mass_in_box()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.PersonBoxes"><code class="docutils literal notranslate"><span class="pre">PersonBoxes</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.BoxSource"><code class="docutils literal notranslate"><span class="pre">BoxSource</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.Reducer"><code class="docutils literal notranslate"><span class="pre">Reducer</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.boxes_from_table"><code class="docutils literal notranslate"><span class="pre">boxes_from_table()</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.boxes_from_tracks"><code class="docutils literal notranslate"><span class="pre">boxes_from_tracks()</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.gaze_table"><code class="docutils literal notranslate"><span class="pre">gaze_table()</span></code></a></li>
+<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleOutput"><code class="docutils literal notranslate"><span class="pre">GazelleOutput</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleDecoder"><code class="docutils literal notranslate"><span class="pre">GazelleDecoder</span></code></a><ul>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleDecoder.forward"><code class="docutils literal notranslate"><span class="pre">GazelleDecoder.forward()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.head_maps_from_boxes"><code class="docutils literal notranslate"><span class="pre">head_maps_from_boxes()</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper</span></code></a><ul>
+<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.device"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.device</span></code></a></li>
+<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.variant"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.variant</span></code></a></li>
+<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.autocast"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.autocast</span></code></a></li>
+<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.predicts_inout"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.predicts_inout</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.preprocess"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.preprocess()</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.inference"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.inference()</span></code></a></li>
 <li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.__call__"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.__call__()</span></code></a></li>
-<li><a class="reference internal" href="#exordium.video.face.gaze.gazelle.GazelleWrapper.video_to_gaze"><code class="docutils literal notranslate"><span class="pre">GazelleWrapper.video_to_gaze()</span></code></a></li>
 </ul>
 </li>
 </ul>
