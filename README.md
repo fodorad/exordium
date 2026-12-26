@@ -60,6 +60,7 @@ Exordium is a comprehensive toolkit for **multimodal feature extraction** across
 | Head pose (full rotation) | [6DRepNet360](https://github.com/thohemp/6DRepNet360) (300W-LP + CMU Panoptic) | rotation matrix, yaw, pitch, roll (degrees), facing vector |
 | Gaze estimation | [L2CS-Net](https://github.com/Ahmednull/L2CS-Net) (ResNet-50, MPIIFaceGaze) | pitch, yaw (radians) |
 | Gaze target estimation | [Gaze-LLE](https://github.com/fkryan/gazelle) (DINOv2 ViT-B/L, GazeFollow / ChildPlay) | 64×64 target heatmap + in/out-of-frame score per person |
+| Gaze target estimation | [PaGE](https://github.com/OctopusWen/PaGE) (DINOv3 ViT-S/S+/B, scene + head crop; weights under the [DINOv3 License](https://huggingface.co/Octopus1/page-vitb/blob/main/DINOv3_LICENSE.md)) | 64×64 target heatmap + in/out-of-frame score per person |
 | Facial action units | [OpenGraphAU](https://github.com/lingjivoo/OpenGraphAU) (Swin-T backbone) | 41-dim AU intensity vector |
 
 #### Deep Visual Features
