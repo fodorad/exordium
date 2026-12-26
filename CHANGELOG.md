@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.16.0](https://github.com/fodorad/exordium/compare/v2.15.0...v2.16.0) (2026-12-26)
+
+
+### Features
+
+* **video:** add PaGE gaze-target estimation ([#145](https://github.com/fodorad/exordium/issues/145)) ([5cb71d5](https://github.com/fodorad/exordium/commit/5cb71d513ed411ca9ab2a98b84d830fdf4583063))
+
 ## [2.15.0](https://github.com/fodorad/exordium/compare/v2.14.0...v2.15.0) (2026-12-01)
 
 
